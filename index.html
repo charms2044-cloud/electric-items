@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS ELECTRIC TRADING — Global Switchgear Export Partner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A2A63;
+    --navy-2:#0E3684;
+    --blue:#175CE0;
+    --blue-light:#4C86F0;
+    --sky:#EEF3FC;
+    --sky-2:#E2EBFB;
+    --ink:#0F1B2E;
+    --gray:#6B7688;
+    --line:#E4E8F0;
+    --white:#FFFFFF;
+    --font-kr:'Noto Sans KR', sans-serif;
+    --font-en:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-kr);
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:var(--font-en);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--blue);
+    margin-bottom:14px;
+  }
+  h1,h2,h3{font-weight:800; letter-spacing:-.01em;}
+  .section-title{
+    font-size:clamp(26px,3.4vw,40px);
+    line-height:1.25;
+    margin-bottom:16px;
+    color:var(--navy);
+  }
+  .section-lead{color:var(--gray); font-size:16px; max-width:560px;}
+  section{padding:100px 0;}
+  .tag-btn{
+    font-family:var(--font-en);
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:.04em;
+    padding:14px 28px;
+    display:inline-flex; align-items:center; gap:8px;
+    cursor:pointer;
+    border:none;
+    transition:.2s;
+  }
+  .tag-btn.primary{background:var(--blue); color:#fff;}
+  .tag-btn.primary:hover{background:var(--navy-2);}
+  .tag-btn.outline{border:1.5px solid var(--white); color:var(--white);}
+  .tag-btn.outline:hover{background:rgba(255,255,255,.12);}
+  .tag-btn.outline-dark{border:1.5px solid var(--line); color:var(--navy);}
+  .tag-btn.outline-dark:hover{border-color:var(--navy);}
+
+  /* ===== utility bar ===== */
+  .utility-bar{
+    background:var(--navy);
+    color:#B9C7E6;
+    font-family:var(--font-en);
+    font-size:12px;
+  }
+  .utility-bar .wrap{
+    display:flex; justify-content:flex-end; gap:22px;
+    height:36px; align-items:center;
+  }
+  .utility-bar a:hover{color:#fff;}
+
+  /* ===== header ===== */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:78px;
+  }
+  .brand{
+    font-family:var(--font-en);
+    font-weight:800;
+    font-size:20px;
+    color:var(--navy);
+    letter-spacing:-.01em;
+  }
+  .brand b{color:var(--blue);}
+  nav.links{display:flex; gap:40px; font-size:15px; font-weight:500; color:var(--ink);}
+  nav.links a{position:relative; padding:4px 0;}
+  nav.links a::after{
+    content:""; position:absolute; left:0; bottom:-2px;
+    width:0; height:2px; background:var(--blue);
+    transition:width .2s;
+  }
+  nav.links a:hover::after{width:100%;}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:22px; height:2px; background:var(--navy);}
+
+  /* ===== hero ===== */
+  .hero{
+    position:relative;
+    background:linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 55%, #144B9E 100%);
+    color:#fff;
+    padding:120px 0 0;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 60% 80% at 75% 30%, black, transparent);
+  }
+  .hero-content{position:relative; z-index:2; max-width:640px;}
+  .hero .eyebrow{color:#8FB4F5;}
+  .hero h1{
+    font-size:clamp(34px,5vw,56px);
+    line-height:1.22;
+    margin-bottom:22px;
+  }
+  .hero h1 span{color:#7FB0FF;}
+  .hero p{
+    font-size:17px; color:#C6D5F0; max-width:520px; margin-bottom:38px;
+  }
+  .hero-actions{display:flex; gap:14px; margin-bottom:70px;}
+
+  .hero-graphic{
+    position:absolute; right:-6%; top:14%; width:52%; height:78%;
+    z-index:1; opacity:.9;
+  }
+
+  .hero-stats{
+    position:relative; z-index:2;
+    background:rgba(255,255,255,.06);
+    border-top:1px solid rgba(255,255,255,.14);
+    backdrop-filter:blur(6px);
+  }
+  .hero-stats .wrap{
+    display:grid; grid-template-columns:repeat(4,1fr);
+  }
+  .hstat{
+    padding:30px 0; border-right:1px solid rgba(255,255,255,.14);
+  }
+  .hstat:last-child{border-right:none;}
+  .hstat .num{font-family:var(--font-en); font-weight:800; font-size:clamp(24px,2.6vw,34px); color:#fff;}
+  .hstat .lbl{font-size:13px; color:#AFC2E8; margin-top:4px;}
+
+  /* ===== business areas (LS-style division cards) ===== */
+  .biz-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:52px;
+  }
+  .biz-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:40px 36px;
+    transition:.25s;
+    position:relative;
+    overflow:hidden;
+  }
+  .biz-card:hover{
+    border-color:var(--blue);
+    box-shadow:0 20px 40px -20px rgba(23,92,224,.25);
+    transform:translateY(-4px);
+  }
+  .biz-card .icon{
+    width:52px; height:52px;
+    background:var(--sky);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:26px;
+  }
+  .biz-card .icon svg{width:26px; height:26px;}
+  .biz-card h3{font-size:22px; color:var(--navy); margin-bottom:10px;}
+  .biz-card .sub-en{font-family:var(--font-en); font-size:12.5px; font-weight:600; color:var(--blue); letter-spacing:.04em; margin-bottom:16px; text-transform:uppercase;}
+  .biz-card p{color:var(--gray); font-size:14.5px; margin-bottom:24px;}
+  .spec-mini{display:flex; flex-wrap:wrap; gap:10px;}
+  .spec-mini span{
+    background:var(--sky); color:var(--navy);
+    font-family:var(--font-en); font-size:12px; font-weight:600;
+    padding:6px 12px;
+  }
+  .biz-card .arrow{
+    position:absolute; right:32px; bottom:36px;
+    font-family:var(--font-en); font-weight:700; color:var(--blue);
+    font-size:14px;
+  }
+
+  /* ===== about split ===== */
+  .about-sec{background:var(--sky);}
+  .about-grid{
+    display:grid; grid-template-columns:.95fr 1.05fr; gap:70px; align-items:center;
+  }
+  .about-visual{
+    aspect-ratio:4/3.4;
+    background:linear-gradient(150deg, var(--navy) 0%, var(--blue) 100%);
+    position:relative;
+    overflow:hidden;
+  }
+  .about-visual::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size:40px 40px;
+  }
+  .about-visual .badge-float{
+    position:absolute; left:24px; bottom:24px;
+    background:#fff; padding:18px 22px;
+    box-shadow:0 20px 40px -12px rgba(10,42,99,.3);
+  }
+  .about-visual .badge-float .n{font-family:var(--font-en); font-weight:800; font-size:26px; color:var(--navy);}
+  .about-visual .badge-float .l{font-size:12px; color:var(--gray);}
+  .about-list{margin-top:30px; display:flex; flex-direction:column; gap:0;}
+  .about-list .row{display:flex; gap:20px; padding:18px 0; border-top:1px solid var(--line);}
+  .about-list .row:last-child{border-bottom:1px solid var(--line);}
+  .about-list .row .num{font-family:var(--font-en); font-weight:800; color:var(--blue); font-size:14px; width:24px;}
+  .about-list .row h4{font-size:16px; margin-bottom:4px; color:var(--navy);}
+  .about-list .row p{font-size:13.5px; color:var(--gray);}
+
+  /* ===== process ===== */
+  .process{display:flex; margin-top:56px; position:relative;}
+  .process::before{content:""; position:absolute; top:23px; left:0; right:0; height:1px; background:var(--line);}
+  .proc-step{flex:1; padding-right:16px; position:relative;}
+  .proc-step .node{
+    width:46px; height:46px; border-radius:50%;
+    background:var(--navy); color:#fff;
+    font-family:var(--font-en); font-weight:700; font-size:15px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:22px; position:relative; z-index:2;
+  }
+  .proc-step h4{font-size:16.5px; color:var(--navy); margin-bottom:8px;}
+  .proc-step p{font-size:13px; color:var(--gray);}
+
+  /* ===== global network ===== */
+  .network-sec{background:var(--navy); color:#fff; position:relative; overflow:hidden;}
+  .network-sec::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:radial-gradient(circle at 20% 30%, rgba(23,92,224,.35), transparent 45%),
+                      radial-gradient(circle at 80% 70%, rgba(76,134,240,.25), transparent 45%);
+  }
+  .network-sec .eyebrow{color:#8FB4F5;}
+  .network-sec .section-title{color:#fff;}
+  .network-sec .section-lead{color:#B9C7E6;}
+  .network-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.1fr .9fr; gap:60px; margin-top:50px; align-items:center;
+  }
+  .country-grid{display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:1px solid rgba(255,255,255,.16);}
+  .country-grid div{
+    padding:15px 0; border-bottom:1px solid rgba(255,255,255,.16);
+    font-family:var(--font-en); font-size:13.5px; color:#C6D5F0;
+    display:flex; justify-content:space-between;
+  }
+  .country-grid div b{color:#fff; font-weight:600;}
+  .cert-row{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .cert-chip{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.18);
+    padding:20px 10px; text-align:center;
+  }
+  .cert-chip .code{font-family:var(--font-en); font-weight:800; font-size:19px;}
+  .cert-chip .desc{font-size:10.5px; color:#AFC2E8; margin-top:6px;}
+
+  /* ===== cta banner ===== */
+  .cta-banner{background:linear-gradient(120deg, var(--blue), #0E3684); color:#fff; padding:70px 0;}
+  .cta-banner .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;}
+  .cta-banner h3{font-size:clamp(22px,2.6vw,30px);}
+  .cta-banner p{color:#D7E3FA; margin-top:8px; font-size:14.5px;}
+
+  /* ===== contact ===== */
+  .contact-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:64px; margin-top:50px;}
+  .contact-card{background:var(--sky); padding:36px; display:flex; flex-direction:column; gap:26px;}
+  .contact-card .item .lbl{font-family:var(--font-en); font-size:11.5px; font-weight:700; letter-spacing:.08em; color:var(--blue); text-transform:uppercase; margin-bottom:6px;}
+  .contact-card .item .val{font-size:15.5px; color:var(--navy); font-weight:500;}
+  form{display:flex; flex-direction:column; gap:16px;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  label{font-size:13px; font-weight:600; color:var(--navy); margin-bottom:7px; display:block;}
+  input, textarea{
+    width:100%; background:#fff; border:1.5px solid var(--line);
+    padding:13px 14px; font-family:var(--font-kr); font-size:14px; color:var(--ink);
+    outline:none; transition:border-color .2s;
+  }
+  input:focus, textarea:focus{border-color:var(--blue);}
+  textarea{resize:vertical; min-height:120px;}
+
+  footer{background:var(--navy); color:#9FB4DE; padding:56px 0 28px;}
+  .footer-top{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px;
+    padding-bottom:34px; border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .footer-top .brand{color:#fff;}
+  .footer-cols{display:flex; gap:70px; flex-wrap:wrap;}
+  .footer-col h5{color:#fff; font-size:13px; margin-bottom:14px; letter-spacing:.04em;}
+  .footer-col a{display:block; font-size:13.5px; margin-bottom:10px; color:#9FB4DE;}
+  .footer-col a:hover{color:#fff;}
+  .footer-bottom{display:flex; justify-content:space-between; padding-top:24px; font-size:12px; flex-wrap:wrap; gap:10px;}
+
+  @media (max-width:900px){
+    nav.links{display:none;}
+    .burger{display:flex;}
+    .hero-graphic{display:none;}
+    .hero-stats .wrap{grid-template-columns:1fr 1fr;}
+    .hstat{border-bottom:1px solid rgba(255,255,255,.14);}
+    .biz-grid, .about-grid, .network-grid, .contact-grid{grid-template-columns:1fr;}
+    .process{flex-direction:column; gap:26px;}
+    .process::before{display:none;}
+    .cert-row{grid-template-columns:1fr 1fr;}
+    .field-row{grid-template-columns:1fr;}
+    .footer-cols{gap:36px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="utility-bar">
+  <div class="wrap">
+    <a href="#contact">견적 문의</a>
+    <a href="#">EN</a>
+    <a href="#">KO</a>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">DS <b>ELECTRIC</b> TRADING</div>
+    <nav class="links">
+      <a href="#about">회사소개</a>
+      <a href="#products">사업분야</a>
+      <a href="#process">품질관리</a>
+      <a href="#network">글로벌 네트워크</a>
+      <a href="#contact">문의하기</a>
+    </nav>
+    <a href="#contact" class="tag-btn primary">견적 문의</a>
+    <button class="burger" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="hero-graphic" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="250" cy="250" r="220" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+    <circle cx="250" cy="250" r="160" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+    <circle cx="250" cy="250" r="100" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+    <line x1="250" y1="30" x2="250" y2="470" stroke="rgba(255,255,255,.08)"/>
+    <line x1="30" y1="250" x2="470" y2="250" stroke="rgba(255,255,255,.08)"/>
+    <circle cx="250" cy="30" r="5" fill="#7FB0FF"/>
+    <circle cx="470" cy="250" r="5" fill="#4C86F0"/>
+    <circle cx="250" cy="470" r="5" fill="#7FB0FF"/>
+    <circle cx="30" cy="250" r="5" fill="#4C86F0"/>
+    <circle cx="250" cy="250" r="6" fill="#ffffff"/>
+  </svg>
+  <div class="wrap hero-content">
+    <div class="eyebrow">Global Switchgear Export Partner</div>
+    <h1>세계 산업 현장에<br>전력을 <span>정확하게</span><br>연결합니다</h1>
+    <p>DS ELECTRIC TRADING은 전자개폐기와 배선용차단기를 전문으로 수출하는 무역회사입니다. 검증된 품질과 정확한 사양 대응으로 해외 바이어의 전력 인프라 구축을 지원합니다.</p>
+    <div class="hero-actions">
+      <a href="#products" class="tag-btn primary">사업분야 보기</a>
+      <a href="#contact" class="tag-btn outline">견적 요청하기</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="wrap">
+      <div class="hstat"><div class="num">18+</div><div class="lbl">수출 국가</div></div>
+      <div class="hstat"><div class="num">12</div><div class="lbl">사업 운영 연차</div></div>
+      <div class="hstat"><div class="num">500K+</div><div class="lbl">연간 누적 출하 수량</div></div>
+      <div class="hstat"><div class="num">99.2%</div><div class="lbl">정시 납기율</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <div class="eyebrow">Business Area</div>
+    <h2 class="section-title">사업분야</h2>
+    <p class="section-lead">전자개폐기와 배선용차단기 전 라인업을 취급하며, 현장 조건에 맞는 최적의 사양을 제안합니다.</p>
+
+    <div class="biz-grid">
+      <div class="biz-card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#175CE0" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+        </div>
+        <div class="sub-en">Magnetic Contactor</div>
+        <h3>전자개폐기</h3>
+        <p>모터 및 부하 개폐 제어용 전자개폐기로, 산업 자동화 설비의 안정적인 구동을 지원합니다.</p>
+        <div class="spec-mini">
+          <span>9A–800A</span>
+          <span>AC 220/380/440V</span>
+          <span>KC · CE</span>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+
+      <div class="biz-card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#175CE0" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="1"/><path d="M12 6v4M9 13h6M12 13v5"/></svg>
+        </div>
+        <div class="sub-en">Molded Case Circuit Breaker</div>
+        <h3>배선용차단기</h3>
+        <p>회로 보호 및 과전류 차단을 위한 MCCB로, 다양한 전류·차단 용량 규격을 공급합니다.</p>
+        <div class="spec-mini">
+          <span>10A–3200A</span>
+          <span>18kA–85kA</span>
+          <span>KC · CE · CCC</span>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-sec" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual">
+      <div class="badge-float">
+        <div class="n">12년</div>
+        <div class="l">전력기자재 수출 실무 경험</div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow">Company</div>
+      <h2 class="section-title">회사 소개</h2>
+      <p class="section-lead">국내 우수 제조사의 전자개폐기·배선용차단기를 발굴하여, 해외 바이어가 필요로 하는 규격과 인증에 맞춰 안정적으로 공급합니다. 견적부터 통관·선적까지 전 과정을 직접 관리합니다.</p>
+      <div class="about-list">
+        <div class="row"><div class="num">01</div><div><h4>품질 검수</h4><p>전 물량 출하 전 자체 검수 및 제조사 시험성적서 확인</p></div></div>
+        <div class="row"><div class="num">02</div><div><h4>정확한 납기</h4><p>생산 일정 관리와 선적 스케줄 사전 조율로 리드타임 단축</p></div></div>
+        <div class="row"><div class="num">03</div><div><h4>맞춤 규격 대응</h4><p>수입국 전압·인증 기준(KC, CE, UL 등)에 맞춘 사양 조정</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="eyebrow">Quality Control</div>
+    <h2 class="section-title">품질관리 프로세스</h2>
+    <p class="section-lead">원자재 검수부터 선적까지, 다섯 단계의 관리 체계를 거칩니다.</p>
+    <div class="process">
+      <div class="proc-step"><div class="node">01</div><h4>원자재 검수</h4><p>제조사 원자재 및 부품 입고 검사</p></div>
+      <div class="proc-step"><div class="node">02</div><h4>생산 관리</h4><p>공정별 생산 일정 및 사양 준수 확인</p></div>
+      <div class="proc-step"><div class="node">03</div><h4>자체 검수</h4><p>출하 전 전수·샘플 검사 및 성적서 대조</p></div>
+      <div class="proc-step"><div class="node">04</div><h4>포장·라벨링</h4><p>수입국 규격에 맞춘 포장 및 라벨 부착</p></div>
+      <div class="proc-step"><div class="node">05</div><h4>선적·통관</h4><p>선적 스케줄 관리 및 수출 서류 처리</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="network-sec" id="network">
+  <div class="wrap">
+    <div class="eyebrow">Global Network</div>
+    <h2 class="section-title">글로벌 네트워크</h2>
+    <p class="section-lead">동남아시아, 중동, 남미 등 다양한 지역의 바이어와 거래하고 있습니다.</p>
+    <div class="network-grid">
+      <div class="country-grid">
+        <div><b>베트남</b> <span>MCCB / Contactor</span></div>
+        <div><b>인도네시아</b> <span>MCCB</span></div>
+        <div><b>사우디아라비아</b> <span>Contactor</span></div>
+        <div><b>UAE</b> <span>MCCB / Contactor</span></div>
+        <div><b>이집트</b> <span>MCCB</span></div>
+        <div><b>페루</b> <span>Contactor</span></div>
+        <div><b>필리핀</b> <span>MCCB</span></div>
+        <div><b>방글라데시</b> <span>MCCB / Contactor</span></div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-chip"><div class="code">KC</div><div class="desc">국내 안전 인증</div></div>
+        <div class="cert-chip"><div class="code">CE</div><div class="desc">유럽 적합성 인증</div></div>
+        <div class="cert-chip"><div class="code">CCC</div><div class="desc">중국 강제 인증</div></div>
+        <div class="cert-chip"><div class="code">ISO</div><div class="desc">품질경영시스템</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <div class="wrap">
+    <div>
+      <h3>제품 사양이나 견적이 궁금하신가요?</h3>
+      <p>담당자가 24시간 내로 답변드립니다.</p>
+    </div>
+    <a href="#contact" class="tag-btn primary" style="background:#fff; color:var(--navy);">지금 문의하기 →</a>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2 class="section-title">문의하기</h2>
+    <p class="section-lead">제품 사양, 견적, 수출 조건 등 궁금하신 점을 남겨주시면 담당자가 신속히 답변드립니다.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="item"><div class="lbl">Company</div><div class="val">DS ELECTRIC TRADING CO.</div></div>
+        <div class="item"><div class="lbl">Email</div><div class="val">sales@dselectric-trading.com</div></div>
+        <div class="item"><div class="lbl">Phone</div><div class="val">+82 51-000-0000</div></div>
+        <div class="item"><div class="lbl">Location</div><div class="val">부산, 대한민국</div></div>
+      </div>
+      <form onsubmit="return false;">
+        <div class="field-row">
+          <div><label for="company">회사명</label><input type="text" id="company" placeholder="Company name"></div>
+          <div><label for="name">담당자명</label><input type="text" id="name" placeholder="Your name"></div>
+        </div>
+        <div class="field-row">
+          <div><label for="email">이메일</label><input type="email" id="email" placeholder="you@company.com"></div>
+          <div><label for="country">국가</label><input type="text" id="country" placeholder="Country"></div>
+        </div>
+        <div><label for="message">문의 내용</label><textarea id="message" placeholder="필요 제품, 수량, 규격 등을 적어주세요."></textarea></div>
+        <button class="tag-btn primary" type="submit" style="align-self:flex-start;">문의 보내기 →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="brand">DS <b style="color:#7FB0FF;">ELECTRIC</b> TRADING</div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>MENU</h5>
+          <a href="#about">회사소개</a>
+          <a href="#products">사업분야</a>
+          <a href="#network">글로벌 네트워크</a>
+        </div>
+        <div class="footer-col">
+          <h5>CONTACT</h5>
+          <a href="#">sales@dselectric-trading.com</a>
+          <a href="#">+82 51-000-0000</a>
+          <a href="#">부산, 대한민국</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 DS ELECTRIC TRADING CO. All rights reserved.</div>
+      <div>MAGNETIC CONTACTOR · MCCB EXPORT SPECIALIST</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const burger = document.querySelector('.burger');
+  const links = document.querySelector('nav.links');
+  burger.addEventListener('click', () => {
+    const shown = links.style.display === 'flex';
+    links.style.display = shown ? 'none' : 'flex';
+    links.style.cssText += shown ? '' : 'position:fixed;top:78px;left:0;right:0;background:#fff;flex-direction:column;padding:24px 32px;border-bottom:1px solid #E4E8F0;gap:18px;';
+  });
+</script>
+
+</body>
+</html>
